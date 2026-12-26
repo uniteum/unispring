@@ -89,7 +89,7 @@ contract Reflector is IReflectorMaker, IReflector, Prototype {
     /**
      * @inheritdoc IReflector
      */
-    function issued(string calldata name_, uint256 supply, uint256 variant)
+    function issued(string calldata name_, uint256 supply, uint64 variant)
         external
         view
         returns (bool exists, address home)
@@ -100,7 +100,7 @@ contract Reflector is IReflectorMaker, IReflector, Prototype {
     /**
      * @inheritdoc IReflector
      */
-    function issue(string calldata name_, uint256 supply, uint256 variant) external returns (address token) {
+    function issue(string calldata name_, uint256 supply, uint64 variant) external returns (address token) {
         if (supply > maxSupply) revert SupplyExceedsMaxSupply(supply, maxSupply);
 
         address peg_ = peg;
@@ -129,7 +129,7 @@ contract Reflector is IReflectorMaker, IReflector, Prototype {
     /**
      * @inheritdoc IReflectorMaker
      */
-    function made(address peg_, string calldata symbol_, uint256 variant)
+    function made(address peg_, string calldata symbol_, uint64 variant)
         external
         view
         returns (bool exists, address home, bytes32 salt)
@@ -143,7 +143,7 @@ contract Reflector is IReflectorMaker, IReflector, Prototype {
     /**
      * @inheritdoc IReflectorMaker
      */
-    function make(address peg_, string calldata symbol_, uint256 variant) external returns (address clone) {
+    function make(address peg_, string calldata symbol_, uint64 variant) external returns (address clone) {
         address resolved = _resolve(peg_);
         if (_isProtoPair(resolved, symbol_)) {
             clone = proto;
@@ -162,7 +162,7 @@ contract Reflector is IReflectorMaker, IReflector, Prototype {
      * remains the sole canonical factory for `(native ETH, proto.symbol())`
      * even when callers bypass the typed wrappers.
      */
-    function zzInit(bytes calldata args, uint256) external override onlyProto {
+    function zzInit(bytes calldata args, uint64) external override onlyProto {
         (address peg_, string memory symbol_) = abi.decode(args, (address, string));
         peg_ = _resolve(peg_);
         if (_isProtoPair(peg_, symbol_)) revert ProtoPairReserved();
@@ -182,7 +182,7 @@ contract Reflector is IReflectorMaker, IReflector, Prototype {
      * instance would produce for `(name_, symbol_, supply, variant)`
      * with decimals derived from `peg_`.
      */
-    function _issued(address peg_, string memory symbol_, string memory name_, uint256 supply, uint256 variant)
+    function _issued(address peg_, string memory symbol_, string memory name_, uint256 supply, uint64 variant)
         private
         view
         returns (bool exists, address home)

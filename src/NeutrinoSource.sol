@@ -105,7 +105,7 @@ contract NeutrinoSource is Prototype {
         string calldata symbol,
         uint8 decimals,
         uint256 supply,
-        uint256 salt,
+        uint64 salt,
         int24 tickLower,
         int24 tickUpper
     ) external returns (IERC20Metadata token) {
@@ -130,7 +130,7 @@ contract NeutrinoSource is Prototype {
         uint256 supply,
         int24 tickLower,
         int24 tickUpper,
-        uint256 tokenSalt
+        uint64 tokenSalt
     ) public pure returns (bytes memory args) {
         args = abi.encode(name, symbol, decimals, supply, tickLower, tickUpper, tokenSalt);
     }
@@ -157,8 +157,8 @@ contract NeutrinoSource is Prototype {
         uint256 supply,
         int24 tickLower,
         int24 tickUpper,
-        uint256 tokenSalt,
-        uint256 variant
+        uint64 tokenSalt,
+        uint64 variant
     ) external view returns (bool exists, address home, bytes32 salt, address hubHome) {
         (exists, home, salt) =
             this.made(encode(name, symbol, decimals, supply, tickLower, tickUpper, tokenSalt), variant);
@@ -191,8 +191,8 @@ contract NeutrinoSource is Prototype {
         uint256 supply,
         int24 tickLower,
         int24 tickUpper,
-        uint256 tokenSalt,
-        uint256 variant
+        uint64 tokenSalt,
+        uint64 variant
     ) external returns (NeutrinoSource clone) {
         if (address(this) != proto) {
             return NeutrinoSource(proto).make(name, symbol, decimals, supply, tickLower, tickUpper, tokenSalt, variant);
@@ -224,7 +224,7 @@ contract NeutrinoSource is Prototype {
      *      inherited {Prototype.make}, so all predicted addresses already
      *      exist by the time this runs.
      */
-    function zzInit(bytes calldata args, uint256) external override onlyProto {
+    function zzInit(bytes calldata args, uint64) external override onlyProto {
         (
             string memory name,
             string memory symbol,
@@ -232,8 +232,8 @@ contract NeutrinoSource is Prototype {
             uint256 supply,
             int24 tickLower,
             int24 tickUpper,
-            uint256 tokenSalt
-        ) = abi.decode(args, (string, string, uint8, uint256, int24, int24, uint256));
+            uint64 tokenSalt
+        ) = abi.decode(args, (string, string, uint8, uint256, int24, int24, uint64));
         (, address channel,) = channelProto.made(proto, tickLower, tickUpper, 0);
         (, address hubHome,) = coinage.made(channel, name, symbol, decimals, supply, tokenSalt);
         (, address springHome,) = springProto.made(IERC20Metadata(hubHome), tickLower, tickUpper);

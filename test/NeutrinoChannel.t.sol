@@ -15,7 +15,7 @@ import {Test} from "forge-std/Test.sol";
 contract MockCoinage is ICoinage {
     TestToken public lastToken;
 
-    function made(address, string calldata, string calldata, uint8, uint256, uint256)
+    function made(address, string calldata, string calldata, uint8, uint256, uint64)
         external
         pure
         returns (bool, address, bytes32)
@@ -23,7 +23,7 @@ contract MockCoinage is ICoinage {
         revert();
     }
 
-    function make(string calldata name, string calldata symbol, uint8 decimals, uint256 supply, uint256)
+    function make(string calldata name, string calldata symbol, uint8 decimals, uint256 supply, uint64)
         external
         returns (IERC20Metadata token)
     {

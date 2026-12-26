@@ -6,10 +6,10 @@ import {Reflector} from "../src/Reflector.sol";
 import {ForkBase} from "./ForkBase.t.sol";
 import {Funder} from "./Funder.sol";
 import {SwapRouter} from "./SwapRouter.sol";
+import {TestCoinage} from "./TestCoinage.sol";
 import {Trader} from "./Trader.sol";
 import {IAddressLookup} from "ilookup/IAddressLookup.sol";
 import {IStringLookup} from "ilookup/IStringLookup.sol";
-import {ICoinage as Coinage} from "icoinage/ICoinage.sol";
 import {IERC20Metadata} from "ierc20/IERC20Metadata.sol";
 import {IReflector} from "iunispring/IReflector.sol";
 import {IHooks} from "v4-core/interfaces/IHooks.sol";
@@ -71,7 +71,8 @@ interface IV4Quoter {
 /**
  * @notice Fork test against `forknet` state. Deploys a fresh Fountain and a
  *         fresh Reflector prototype against the real PoolManagerLookup
- *         and Coinage factory, then exercises the two-level factory:
+ *         and a {TestCoinage} (the coinage deployed at the pinned block
+ *         takes a uint256 variant), then exercises the two-level factory:
  *         per-(peg, symbol) clones and per-name issues minted from
  *         each clone. Fee take runs through {Fountain.take} directly —
  *         Reflector clones only mint the issue and seat its position;
@@ -96,6 +97,7 @@ contract ReflectorForkTest is ForkBase {
     uint128 internal constant MAX_SUPPLY = 10 ** 27;
 
     Fountain internal fountain;
+    TestCoinage internal coinage;
     Reflector internal reflector;
     SwapRouter internal router;
     Funder internal bot;
@@ -106,7 +108,8 @@ contract ReflectorForkTest is ForkBase {
         bot = new Funder("bot");
         fountain = new Fountain(address(bot), IAddressLookup(PoolManagerLookup));
         bot.setFountain(fountain);
-        reflector = new Reflector(fountain, Coinage(ICoinage), new NativeSymbolStub(), MAX_SUPPLY);
+        coinage = new TestCoinage();
+        reflector = new Reflector(fountain, coinage, new NativeSymbolStub(), MAX_SUPPLY);
         router = new SwapRouter(IPoolManager(fountain.poolManager()));
     }
 
@@ -673,7 +676,7 @@ contract ReflectorForkTest is ForkBase {
         uint128 cap = _maxSupplyAtV4Cap();
         emit log_named_uint("V4 maxSupply cap (min of currency0/currency1 sides)", cap);
 
-        Reflector capped = new Reflector(fountain, Coinage(ICoinage), new NativeSymbolStub(), cap);
+        Reflector capped = new Reflector(fountain, coinage, new NativeSymbolStub(), cap);
 
         // currency0 side: issue sorts below ffffff → seats at ticks [0, 1].
         Reflector hiClone = Reflector(capped.make(ffffff, "1xFF-cap", 0));
@@ -700,7 +703,7 @@ contract ReflectorForkTest is ForkBase {
         uint128 cap = _maxSupplyAtV4Cap();
         uint128 wide = type(uint128).max;
 
-        Reflector wider = new Reflector(fountain, Coinage(ICoinage), new NativeSymbolStub(), wide);
+        Reflector wider = new Reflector(fountain, coinage, new NativeSymbolStub(), wide);
         Reflector clone = Reflector(wider.make(zeros, "1xZZ-over", 0));
 
         vm.expectRevert();

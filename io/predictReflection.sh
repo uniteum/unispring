@@ -13,4 +13,4 @@ source "$(dirname ${BASH_SOURCE})/../lib/crucible/script/clone.sh"
 clone_predict "$clone" "$deployer" \
     "address,string,string,uint8,uint256" "$maker" "$name" "$symbol" "$decimals" "$supply" \
     "$variant" \
-    -- "$maker" "issue(string,uint256,uint256)" "$name" "$supply" "$variant"
+    -- "$maker" "issue(string,uint256,uint64)" "$name" "$supply" "$variant"

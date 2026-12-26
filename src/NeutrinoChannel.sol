@@ -50,7 +50,7 @@ contract NeutrinoChannel is Prototype {
         string calldata symbol,
         uint8 decimals,
         uint256 supply,
-        uint256 salt
+        uint64 salt
     ) external returns (IERC20Metadata token) {
         if (msg.sender != source) revert Unauthorized();
         token = minter.make(name, symbol, decimals, supply, salt);
@@ -81,7 +81,7 @@ contract NeutrinoChannel is Prototype {
      * @return home   The deterministic clone address.
      * @return salt   The CREATE2 salt.
      */
-    function made(address sender, int24 tickLower, int24 tickUpper, uint256 variant)
+    function made(address sender, int24 tickLower, int24 tickUpper, uint64 variant)
         external
         view
         returns (bool exists, address home, bytes32 salt)
@@ -96,7 +96,7 @@ contract NeutrinoChannel is Prototype {
      * @param  variant   Salt variant (free for vanity grinding).
      * @return clone The deployed (or existing) clone.
      */
-    function make(int24 tickLower, int24 tickUpper, uint256 variant) external returns (NeutrinoChannel clone) {
+    function make(int24 tickLower, int24 tickUpper, uint64 variant) external returns (NeutrinoChannel clone) {
         (, address home,) = this.make(encode(msg.sender, tickLower, tickUpper), variant);
         clone = NeutrinoChannel(home);
     }
@@ -106,7 +106,7 @@ contract NeutrinoChannel is Prototype {
      * @dev Decodes `(sender, tickLower, tickUpper)` and assigns `sender` to {source}.
      *      The ticks shape the salt but are not stored.
      */
-    function zzInit(bytes calldata args, uint256) external override onlyProto {
+    function zzInit(bytes calldata args, uint64) external override onlyProto {
         (address sender,,) = abi.decode(args, (address, int24, int24));
         source = sender;
     }

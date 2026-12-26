@@ -9,12 +9,11 @@ import {Test} from "forge-std/Test.sol";
  * @notice Shared base for fork tests. Resolves chain-local addresses
  *         from `.env` (names mirror the env keys exactly), selects the
  *         `forknet` fork (pinned via `FORK_BLOCK` if set, else HEAD),
- *         and verifies the uniteum singletons exist at that block.
+ *         and verifies the PoolManagerLookup exists at that block.
  *         Subclasses override {setUp} and must call `super.setUp()` first.
  */
 contract ForkBase is Test {
     address internal immutable PoolManagerLookup;
-    address internal immutable ICoinage;
     address internal immutable USDC;
     address internal immutable V4Quoter;
     address internal immutable ffffff;
@@ -22,7 +21,6 @@ contract ForkBase is Test {
 
     constructor() {
         PoolManagerLookup = vm.envAddress("PoolManagerLookup");
-        ICoinage = vm.envAddress("ICoinage");
         USDC = vm.envAddress("USDC");
         V4Quoter = vm.envAddress("V4Quoter");
         ffffff = vm.envAddress("ffffff");
@@ -38,7 +36,6 @@ contract ForkBase is Test {
         }
 
         require(PoolManagerLookup.code.length > 0, "PoolManagerLookup missing at forked block");
-        require(ICoinage.code.length > 0, "ICoinage missing at forked block");
     }
 
     /**

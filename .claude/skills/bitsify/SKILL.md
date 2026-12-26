@@ -45,7 +45,7 @@ whatever the prototype encodes.
 The factory machinery (`proto` immutable, `make()`, `made()`, the
 prototype-forward dance, `Unauthorized` error) is provided by the
 shared `Prototype` base contract in `uniteum/proto`. A Bitsy contract
-inherits it and overrides one virtual hook — `zzInit(bytes, uint256)`.
+inherits it and overrides one virtual hook — `zzInit(bytes, uint64)`.
 That is the entire mechanical change. The rest of this skill is about
 the *non-mechanical* work: stripping things the prototype can't have
 (access control, mutability, oracles, upgrade paths) — or, when the
@@ -149,7 +149,7 @@ The mechanical migration steps:
    typed `zzInit(typed args)` becomes:
 
    ```solidity
-   function zzInit(bytes calldata args, uint256 variant)
+   function zzInit(bytes calldata args, uint64 variant)
        external override onlyProto
    {
        (Type1 p1, Type2 p2, ...) = abi.decode(args, (Type1, Type2, ...));
@@ -167,7 +167,7 @@ The mechanical migration steps:
    Delete the hand-rolled `address(this) == proto` forward — the
    inherited `Prototype.make` already handles it. If the contract has
    no typed surface worth preserving, you can drop the wrappers entirely
-   and let callers use the inherited `make(bytes,uint256)` directly.
+   and let callers use the inherited `make(bytes,uint64)` directly.
 
 6. **Update tests.** Any test that called `zzInit(typed_args)` now
    calls `zzInit(abi.encode(typed_args), variant)`. Any test asserting
@@ -183,10 +183,10 @@ The legacy hand-rolled `made` computed:
 salt = keccak256(abi.encode(typed_args)) ^ bytes32(variant);
 ```
 
-The inherited `Prototype.made(bytes,uint256)` computes:
+The inherited `Prototype.made(bytes,uint64)` computes:
 
 ```solidity
-salt = keccak256(abi.encode(args_bytes)) ^ bytes32(variant);
+salt = keccak256(abi.encode(args_bytes)) ^ bytes32(uint256(variant));
 // where args_bytes = abi.encode(typed_args)
 ```
 
@@ -254,10 +254,10 @@ contract Foo is /* interfaces */, Prototype, /* other base contracts */ { ... }
 You get for free:
 
 - `address public immutable proto = address(this);` — the prototype reference.
-- `made(bytes32 argshash, uint256 variant)` — predict from a precomputed argshash.
-- `made(bytes calldata args, uint256 variant)` — predict from raw args (hashes for you).
-- `make(bytes calldata args, uint256 variant)` — deploys a clone if needed; when called on a clone, forwards to the prototype.
-- `zzInit(bytes calldata args, uint256 variant)` — pure virtual hook (no body) that derived contracts must implement.
+- `made(bytes32 argshash, uint64 variant)` — predict from a precomputed argshash.
+- `made(bytes calldata args, uint64 variant)` — predict from raw args (hashes for you).
+- `make(bytes calldata args, uint64 variant)` — deploys a clone if needed; when called on a clone, forwards to the prototype.
+- `zzInit(bytes calldata args, uint64 variant)` — pure virtual hook (no body) that derived contracts must implement.
 - `onlyProto` modifier and `Unauthorized` error — apply the modifier yourself on `zzInit` and any other clone-only entry points; the base does not carry it.
 
 All three external entry points return `(bool exists, address home, bytes32 salt)`, so callers can tell whether a `make()` actually deployed something new.
@@ -295,7 +295,7 @@ init body and the access-control guard:
  * @inheritdoc IPrototype
  * @dev Decodes `(p1, p2, ...)` and applies them to clone storage.
  */
-function zzInit(bytes calldata args, uint256 variant)
+function zzInit(bytes calldata args, uint64 variant)
     external
     override
     onlyProto
@@ -309,7 +309,7 @@ Apply `onlyProto` on the override — the base does not carry it, and
 `zzInit` is `external`, so there is no `super.zzInit` to chain through
 (and nothing to chain to: the base body is empty). If your init needs
 to distinguish vanity-mined clones from each other, read `variant` in
-the body; otherwise the parameter is unused (the unnamed `uint256`
+the body; otherwise the parameter is unused (the unnamed `uint64`
 form silences the warning, as in `Reflector` and `Fountain`).
 
 ### 2c: Handle ERC-20 metadata
@@ -335,7 +335,7 @@ Set `_name` and `_symbol` inside `zzInit()`, not in the constructor.
 
 ## Step 3: (Optional) Typed `make`/`made` wrappers
 
-The inherited `make(bytes,uint256)` is fully functional. Most Bitsy
+The inherited `make(bytes,uint64)` is fully functional. Most Bitsy
 contracts also expose a typed surface so callers don't have to
 abi-encode by hand. The pattern:
 
@@ -353,13 +353,13 @@ and external callers can reach it.
 Example (cribbed from `Lepton`):
 
 ```solidity
-function made(/* typed args */, uint256 variant)
+function made(/* typed args */, uint64 variant)
     external view returns (bool exists, address home, bytes32 salt)
 {
     (exists, home, salt) = this.made(encode(/* typed args */), variant);
 }
 
-function make(/* typed args */, uint256 variant)
+function make(/* typed args */, uint64 variant)
     external returns (TypedReturn token)
 {
     bytes memory args = encode(msg.sender, /* typed args */);
@@ -396,14 +396,19 @@ Notes:
 ### The variant parameter
 
 **`variant` is always the trailing parameter.** Every maker
-entrypoint — the inherited `make(bytes,uint256)` / `made(...)` /
-`zzInit(bytes,uint256)`, the typed `make`/`made` wrappers above, and
+entrypoint — the inherited `make(bytes,uint64)` / `made(...)` /
+`zzInit(bytes,uint64)`, the typed `make`/`made` wrappers above, and
 any custom two-level factory function that mints a clone (e.g. an
 `issue(name, supply, variant)`) — takes `variant` last, after all the
 address-determining args. Tooling (`clone_predict`, `saltminer`)
 assumes this position, and a uniform signature shape lets a reader
 spot the mining nonce at a glance. Never wedge `variant` into the
 middle of the argument list.
+
+**`variant` is always `uint64`.** The salt is the args hash XOR the
+variant, so a variant as wide as the hash could cancel it and put a
+clone with any args at an address predicted for another. At 64 bits,
+the top 192 bits of the salt come from the args alone.
 
 Even with the inherited factory, `variant` is what makes clones
 compatible with GPU-based vanity-address mining. Internally

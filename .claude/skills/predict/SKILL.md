@@ -50,11 +50,11 @@ provenance comments.
 **Clone.** Find the prototype's `encode(...)` function (or the typed
 `make(...)` wrapper if there's no `encode`). The parameters there
 are what the prototype abi-encodes into the `bytes args` blob that
-`Prototype.make(bytes,uint256)` consumes. `Prototype` then computes:
+`Prototype.make(bytes,uint64)` consumes. `Prototype` then computes:
 
 ```solidity
 argshash = keccak256(abi.encode(args_bytes));     // double-encoded
-salt     = argshash ^ bytes32(variant);
+salt     = argshash ^ bytes32(uint256(variant));
 ```
 
 The double-encoding (hashing `abi.encode(args_bytes)` rather than
@@ -139,7 +139,7 @@ clone_predict <Clone> "$deployer" \
 
 `<argsType>` is the Solidity type signature of the prototype's
 `encode(...)` parameters (or, for legacy hand-rolled prototypes, the
-typed `make()` parameters before the trailing `uint256 variant`).
+typed `make()` parameters before the trailing `variant`).
 Common patterns:
 
 | encode signature                                       | argsType                              |
@@ -151,7 +151,7 @@ Common patterns:
 
 `clone_predict` abi-encodes the values once to produce `args_bytes`,
 wraps that in `abi.encode(bytes)` to compute `argshash`, and writes
-`make(bytes,uint256)` calldata into `<addr>.txt` — so the broadcaster
+`make(bytes,uint64)` calldata into `<addr>.txt` — so the broadcaster
 calls the prototype's inherited bytes-form `make`, not the typed
 wrapper.
 
