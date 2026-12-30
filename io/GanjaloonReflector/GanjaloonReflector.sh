@@ -10,9 +10,9 @@
 set -euo pipefail
 source "$(git rev-parse --show-toplevel)/lib/crucible/script/clone.sh"
 
-deployer=0xbDbd19BA42C520A6c7586004bE1425358F68E0a0
+deployer=0xBDBda7A80A2D5a85C67Da933624A539a9702e0a0
 
-peg=0xC5dc1FA4416c7f17b51d6f456283F972a7F1E400 # USDC Lookup
+peg=0xC5dcc38Fdb167626A727fCe59aaACd563b3Be400 # USDC Lookup
 symbol=GNJL
 
 # Vanity-mining inputs — the address opens and closes on 0420.
@@ -21,4 +21,4 @@ target=0x0420000000000000000000000000000000000420
 
 clone_predict GanjaloonReflector "$deployer" \
     "address,string" "$peg" "$symbol" \
-    0x000000000000000000000000000000000000000000000000000000019afe17b8
+    0x0000000000000000000000000000000000000000000000000000000044f4044e
