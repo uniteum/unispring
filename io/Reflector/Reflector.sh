@@ -15,7 +15,7 @@ source "$(git rev-parse --show-toplevel)/lib/crucible/script/proto.sh"
 
 Fountain=0xF00f16126E355056a29678376b752E391D09E090
 ICoinage=0x1Eb270F7F09AC3941297Beb72719fC72FDDBe400
-GasNameLookup=0x6a522EDe91FCa462ab7faD5D03239364F69ae400
+GasNameLookup=0x6A57D6f8f7Edd41D63A799A1f153368aFCaAe400
 MaxSupply=9000000000000000000000000000
 
 # Vanity-mining inputs. The `e0a0` suffix is for version 0.10.0. Re-mine
@@ -23,6 +23,6 @@ MaxSupply=9000000000000000000000000000
 mask=0xffff00000000000000000000000000000000ffff
 target=0xbdbd00000000000000000000000000000000e0a0
 
-proto_predict Reflector 0x00000000000000000000000000000000000000000000000000000003df48108f \
+proto_predict Reflector 0x000000000000000000000000000000000000000000000000000000004cc69640 \
     "constructor(address,address,address,uint128)" \
     "$Fountain" "$ICoinage" "$GasNameLookup" "$MaxSupply"

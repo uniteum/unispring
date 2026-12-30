@@ -10,7 +10,7 @@
 set -euo pipefail
 source "$(git rev-parse --show-toplevel)/lib/crucible/script/clone.sh"
 
-deployer=0xBDBda7A80A2D5a85C67Da933624A539a9702e0a0
+deployer=0xbdBD7a3173282196bE2ead0b5FD6D6Ff0b1DE0a0
 
 peg=0xC5dcc38Fdb167626A727fCe59aaACd563b3Be400 # USDC Lookup
 symbol=USA250
@@ -21,4 +21,4 @@ target=0x1776000000000000000000000000000000002026
 
 clone_predict USA250Reflector "$deployer" \
     "address,string" "$peg" "$symbol" \
-    0x0000000000000000000000000000000000000000000000000000000053c9060e
+    0x00000000000000000000000000000000000000000000000000000000c2598e83

@@ -24,7 +24,7 @@ import {Prototype} from "proto/Prototype.sol";
  * mechanism. The prototype doubles as the clone for the
  * native-ETH pair — its symbol is `"1x<native>"` resolved
  * at construction from a chain-local symbol lookup
- * ("1xETH" on mainnet, "1xMATIC" on Polygon).
+ * ("1xETH" on mainnet, "1xPOL" on Polygon).
  * @author Paul Reinholdtsen (reinholdtsen.eth)
  */
 contract Reflector is IReflectorMaker, IReflector, Prototype {
@@ -71,7 +71,7 @@ contract Reflector is IReflectorMaker, IReflector, Prototype {
      * @param minter The Coinage prototype used to mint issues.
      * @param gasSymbolLookup Chain-local {IStringLookup} whose `value()`
      * returns the native currency symbol (e.g. "ETH" on mainnet,
-     * "MATIC" on Polygon); used as the suffix for the prototype's
+     * "POL" on Polygon); used as the suffix for the prototype's
      * issue symbol `"1x<native>"`.
      * @param maxSupply_ Hard cap on per-issue supply, in raw token units.
      * Must not exceed the largest amount that fits V4's

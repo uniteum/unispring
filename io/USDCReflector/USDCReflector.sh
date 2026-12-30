@@ -10,7 +10,7 @@
 set -euo pipefail
 source "$(git rev-parse --show-toplevel)/lib/crucible/script/clone.sh"
 
-deployer=0xBDBda7A80A2D5a85C67Da933624A539a9702e0a0
+deployer=0xbdBD7a3173282196bE2ead0b5FD6D6Ff0b1DE0a0
 
 peg=0xC5dcc38Fdb167626A727fCe59aaACd563b3Be400 # USDC Lookup
 symbol=1xUSDC
@@ -19,6 +19,6 @@ symbol=1xUSDC
 mask=0xffffff0000000000000000000000000000000000
 target=0x05dd500000000000000000000000000000000000
 
-variant=0x00000000000000000000000000000000000000000000000000000000000160d4
+variant=0x00000000000000000000000000000000000000000000000000000000002d1999
 
 clone_predict USDCReflector "$deployer" "address,string" "$peg" "$symbol" "$variant"
