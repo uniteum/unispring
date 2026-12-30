@@ -16,6 +16,10 @@ address that comes from a legacy folder, here or in a sibling repo.
 `io/predictReflection.sh`, which the token recipes source, stays in `io/` for
 new ones.
 
+Fountain `0xF00c0C30CE13f01c77C1F8d60Fc1146014B4E090` takes no variant. It is
+here because its PoolManagerLookup,
+`0xB001b0342E8bf106c8DdB2f858a8cA15A171e300`, comes from a legacy prototype.
+
 ## Where they are deployed
 
 Checked on 2026-12-28 on the 39 networks in `foundry.toml` that answered, out
@@ -67,3 +71,35 @@ so each row links the transaction that made the token.
 | Gift ETH | 1xETH | `0xFB17c0119577a12b2eD26fe277d64207D05b0Ac7` | Reflector | [2026-05-20](https://arbiscan.io/tx/0x666a7f105b88e43f121bc6bfacd1db369b54f9d326a030e3a07f248ee9fd8885) |
 | Uniteum | 1xUSDC | `0x5b7e4affb67B9226638A028Af400bF97eA801d0d` | USDCReflector | [2026-05-15](https://arbiscan.io/tx/0xb016ce48ca1952caa875d5adcf1fb9ecfbccb6a0c8d2c76b785d308c79d82689) |
 | Winnie Dollars | 1xUSDC | `0xec8b6c3986B50e4c5d14f27D51694a72CCe320e3` | USDCReflector | [2026-05-22](https://arbiscan.io/tx/0x49a24884eb25a82fb8a42b5db798a31858d60df6c0d9219b5bbbab79ec40b117) |
+
+Earlier versions of Fountain and Reflector are deployed too, with the same salt
+problem. Each prototype is followed by its clones. Checked on 2026-12-29 on 39
+networks. The last column is a commit on the `proto` branch that still has the
+files. USDCReflector's is in uniswap-lookup.
+
+| Contract | Kind | Address | Networks | Files in |
+|---|---|---|---|---|
+| Fountain | prototype | `0xF0f08B5E12759aEAb670FBC3163230a0225ce071` | Arbitrum | `a8dd2ce` |
+| Fountain | clone | `0x10Fb696d651f86b14e2f201fBF085b95C6EBf871` | Arbitrum | none, made on [2026-05-03](https://arbiscan.io/tx/0x536321ee99b41b99d89d2edd2b718921cb8662052ad9472a223aa71b98e3bec6) |
+| Fountain1 | clone | `0xF0F1d225A78c1EdcD0f5a9E31398Ed0BA3Dee071` | Arbitrum | `6af0864` |
+| Fountain | prototype | `0xf0071849DD48444cf8B2b49C2B394EF1A087e080` | Arbitrum, Ethereum | `40395fa` |
+| Fountain1 | clone | `0xf11e17473f8D933CFC439Ef694a0285c8D19e080` | Arbitrum, Ethereum | `40395fa` |
+| Reflector | prototype | `0xBDbd73f71A85feccbB20DBB25B21EaD9a457E090` | Arbitrum | `06c304e` |
+| USDCReflector | clone | `0x05dD5077b3e6A7dE6000809fDbC137EB61f978f0` | Arbitrum | `979fb7f` |
+
+Ten more tokens were issued by Mimicry and Notable, Reflector's earlier names.
+Those two don't have the problem, but the Lepton that made their tokens does:
+`0x1EB8901612767C04b3819E8A743ADCe88F9Fe110`.
+
+| Name | Symbol | Address | Networks | Issued by | Made |
+|---|---|---|---|---|---|
+| Ballard | 1xETH | `0x2bdE2ef8A3CcC908EBd70C330e0D871f609D1c57` | Arbitrum | Notable | [2026-05-10](https://arbiscan.io/tx/0xc75887188c99c8000341f3893b9717eab178c35105aa7d1da25121aec34dd3dd) |
+| MOWONO | 1xETH | `0xeFb4Ef68f493CcB9DFe3aF84d2A036f1A0100B85` | Arbitrum | Notable | [2026-05-11](https://arbiscan.io/tx/0xaaf1239cd0b7a280b9c52aae1e9e827baf285270c542f475343e43040cd25df6) |
+| Notable | 1xETH | `0x94D674Db463c8319e1233d11f9c5ACB1372Abc28` | Arbitrum, Ethereum | Notable | [2026-05-08](https://arbiscan.io/tx/0xbe1251ac3f58e280bc52f90f7dd98865f6fbcc57300844cebdcbe6a9db7dcead), [2026-05-08](https://etherscan.io/tx/0x33b0ae09d1749d4bfdc443e6d07f5ff61d649d436732dc2101528fa03b97e0e5) |
+| Notable Gas | 1xETH | `0x7d3eb0bB540554D3bF46726D6848933f14E26A67` | Arbitrum | Notable | [2026-05-07](https://arbiscan.io/tx/0x349ae443ebc7848a28e184a2aeaf77e17c4667928bced2b85383b2bebdf5f9c6) |
+| Raul | 1xUSDC | `0x00B7Fc830Be85bD48065c1D033C6d5527c15fc3c` | Arbitrum | Notable's USDC clone | [2026-05-11](https://arbiscan.io/tx/0x598c61aed018d27c1a5fd07bbb8f7b2d0c968ce0d6a7609acd527a7d1a6e6a43) |
+| Stratford | 1xETH | `0xB70380cF06247b4EA664Bc2677Efc775A4Ff973E` | Arbitrum, Ethereum | Notable | [2026-05-08](https://arbiscan.io/tx/0xcf55649dabcc37d49ea29ad379624309d23781709c6be6fbf29d0a99bb1fcba2), [2026-05-08](https://etherscan.io/tx/0x815a14b922c229d1b8613400438d35c712bdd1113d85ba99d2c3ef528aef9820) |
+| Stratford | 1xUSDC | `0x9A92eB23b4c729C2009B144eAA40A28fF8F66AA8` | Arbitrum | Notable's USDC clone | [2026-05-07](https://arbiscan.io/tx/0x61064e50c3e0fb4001a292a850a07b56ad06afbc55c29efc96dc5e7794a5ed95) |
+| Uniteum ETH | 1xETH | `0x55B7406Fcd3534c26228426A2927588c6E2Cb4F2` | Arbitrum | Mimicry | [2026-05-03](https://arbiscan.io/tx/0x341d313c076dfe606f7caa3998350a93904e1c5eff66762ab5eafdbda592c6a1) |
+| Uniteum Gas | 1xETH | `0xa0C5E912e1e64618401D590ED872642A64200927` | Arbitrum | Mimicry | [2026-05-06](https://arbiscan.io/tx/0xbf497d34d11069e91482b40bc8519983cef9ecbcec59f441a6fcb89dbe3ed481) |
+| Vancouver | 1xETH | `0x94609936faa4B1b3536e61FBb07E5D18f2c03C21` | Arbitrum | Notable | [2026-05-11](https://arbiscan.io/tx/0x95e5ff1b4a0ba3514d47142626dc464e528eb9097d3c07c8e9a785a62a0f9ada) |
