@@ -28,7 +28,7 @@ import {Prototype} from "proto/Prototype.sol";
  * @author Paul Reinholdtsen (reinholdtsen.eth)
  */
 contract Reflector is IReflectorMaker, IReflector, Prototype {
-    string public constant version = "0.9.0";
+    string public constant version = "0.10.0";
 
     /**
      * @notice Hard cap on the supply a caller may mint through {issue}.
