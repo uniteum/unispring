@@ -9,12 +9,11 @@ why.
 crucible's `deploy.sh` and `verify.sh` only look for
 `io/<Contract>/<address>.yml`, so they skip this folder. Nothing was edited in
 the move, so paths inside the recipes are the old ones. To run a recipe or
-verify a contract, check out `fcae1b2`, the last commit before the change. To
-predict a current version, copy the recipe to `io/<Contract>/` and replace any
-address that comes from a legacy folder, here or in a sibling repo.
+verify a contract, check out `fcae1b2`, the last commit before the change. The
+current versions are in `io/<Contract>/`, except Dadda and Momma, which haven't
+been mined yet: ten fixed digits take hours of GPU time.
 
-`io/predictReflection.sh`, which the token recipes source, stays in `io/` for
-new ones.
+`io/predictReflection.sh`, which the token recipes source, stays in `io/`.
 
 Fountain `0xF00c0C30CE13f01c77C1F8d60Fc1146014B4E090` takes no variant. It is
 here because its PoolManagerLookup,

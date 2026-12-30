@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+clone=UniteumDollar
+deployer=0x1Eb270F7F09AC3941297Beb72719fC72FDDBe400 # Lepton
+maker=0x05DD50bFfAF6bC2FCF17fb8907B0ad6C37E45217 # USDCReflector
+name="Uniteum Dollar"
+symbol=1xUSDC
+decimals=6
+supply=1000000000000000 # 1e15
+
+mask=0xfffff0000000000000000000000000000000ffff
+target=0x1111100000000000000000000000000000001C5D
+
+variant=0x000000000000000000000000000000000000000000000000000000410aa8d934
+
+source "$(dirname "${BASH_SOURCE}")/../predictReflection.sh"
