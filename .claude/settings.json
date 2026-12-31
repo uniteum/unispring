@@ -40,7 +40,8 @@
     "deny": [
       "Bash(forge script *)",
       "Bash(forge create *)",
-      "Bash(forge verify-contract *)"
+      "Bash(forge verify-contract *)",
+      "Bash(bash *verify.sh*)"
     ]
   }
 }
