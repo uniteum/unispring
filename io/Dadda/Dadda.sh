@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+clone=Dadda
+deployer=0x1Eb270F7F09AC3941297Beb72719fC72FDDBe400 # Lepton
+maker=0x05DD502B6DB5d47346f250dd29f25676b98843BF # USDCReflector
+name=Dadda
+symbol=1xUSDC
+decimals=6
+supply=1000000000000000 # 1e15
+
+mask=0xfffff000000000000000000000000000000fffff
+target=0xdadda000000000000000000000000000000dadda
+
+variant=0x0000000000000000000000000000000000000000000000000000037885fa490d
+
+source "$(dirname "${BASH_SOURCE}")/../predictReflection.sh"

@@ -10,8 +10,7 @@ crucible's `deploy.sh` and `verify.sh` only look for
 `io/<Contract>/<address>.yml`, so they skip this folder. Nothing was edited in
 the move, so paths inside the recipes are the old ones. To run a recipe or
 verify a contract, check out `fcae1b2`, the last commit before the change. The
-current versions are in `io/<Contract>/`, except Dadda and Momma, which haven't
-been mined yet: ten fixed digits take hours of GPU time.
+current versions are in `io/<Contract>/`.
 
 `io/predictReflection.sh`, which the token recipes source, stays in `io/`.
 
